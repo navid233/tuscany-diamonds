@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuscany Diamonds - Investment One-Pager</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        @page {
+            size: A4;
+            margin: 0;
+        }
+        
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: white;
+            color: #333;
+            width: 210mm;
+            height: 297mm;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .page {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a2845 0%, #2d4563 100%);
+            color: white;
+            padding: 25px 35px 20px 35px;
+            border-bottom: 3px solid #c9a961;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+        }
+        
+        .header .tagline {
+            font-size: 13px;
+            font-weight: 300;
+            opacity: 0.95;
+            letter-spacing: 0.3px;
+        }
+        
+        .content {
+            padding: 25px 35px 30px 35px;
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .left-column, .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1a2845;
+            margin-bottom: 8px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #c9a961;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+        
+        .box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 3px solid #c9a961;
+        }
+        
+        .box h3 {
+            font-size: 12px;
+            color: #1a2845;
+            margin-bottom: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .box p, .box li {
+            font-size: 10px;
+            line-height: 1.5;
+            color: #444;
+            margin-bottom: 4px;
+        }
+        
+        .box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .box li {
+            padding-left: 12px;
+            position: relative;
+            margin-bottom: 3px;
+        }
+        
+        .box li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #c9a961;
+            font-size: 12px;
+        }
+        
+        .funding-box {
+            background: linear-gradient(135deg, #1a2845 0%, #2d4563 100%);
+            color: white;
+            padding: 18px;
+            border-radius: 6px;
+            border: 2px solid #c9a961;
+        }
+        
+        .funding-box .section-title {
+            color: white;
+            border-bottom-color: #c9a961;
+            margin-bottom: 10px;
+        }
+        
+        .funding-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .funding-card {
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 4px;
+            text-align: center;
+            border: 1px solid rgba(201,169,97,0.3);
+        }
+        
+        .funding-card h4 {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            color: #c9a961;
+            font-weight: 600;
+        }
+        
+        .funding-card .amount {
+            font-size: 22px;
+            font-weight: 300;
+            margin-bottom: 5px;
+        }
+        
+        .funding-card p {
+            font-size: 8px;
+            line-height: 1.3;
+            opacity: 0.9;
+        }
+        
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        
+        .metric {
+            text-align: center;
+            padding: 8px 5px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+            border-top: 2px solid #c9a961;
+        }
+        
+        .metric .value {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+        
+        .metric .label {
+            font-size: 7px;
+            opacity: 0.85;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        
+        .leaders {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        
+        .leader {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            border-top: 2px solid #c9a961;
+        }
+        
+        .leader h4 {
+            font-size: 11px;
+            color: #1a2845;
+            margin-bottom: 2px;
+            font-weight: 600;
+        }
+        
+        .leader .title {
+            font-size: 8px;
+            color: #c9a961;
+            margin-bottom: 5px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .leader p {
+            font-size: 8px;
+            line-height: 1.4;
+            color: #555;
+        }
+        
+        .vision-box {
+            background: linear-gradient(135deg, #c9a961 0%, #b39555 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        
+        .vision-box h3 {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        
+        .vision-box p {
+            font-size: 9px;
+            line-height: 1.5;
+            opacity: 0.95;
+        }
+        
+        @media print {
+            body {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="header">
+            <h1>TUSCANY DIAMONDS</h1>
+            <p class="tagline">The World's First Integrated Diamond House: Taking Control of Global High-Value Diamond Supply from Mine to Ultra-Luxury Retail</p>
+        </div>
+        
+        <div class="content">
+            <div class="left-column">
+                <div class="funding-box">
+                    <h2 class="section-title">Investment & Returns</h2>
+                    <div class="funding-grid">
+                        <div class="funding-card">
+                            <h4>Day 1</h4>
+                            <div class="amount">$1M</div>
+                            <p>DD for mine acquisitions</p>
+                        </div>
+                        <div class="funding-card">
+                            <h4>Acquisitions</h4>
+                            <div class="amount">$100M</div>
+                            <p>Gazelle $15M + Leopard $85M</p>
+                        </div>
+                        <div class="funding-card">
+                            <h4>Year 2+ EBITDA</h4>
+                            <div class="amount">$150M</div>
+                            <p>With 3x retail markup</p>
+                        </div>
+                    </div>
+                    <div class="metrics">
+                        <div class="metric">
+                            <div class="value">$101M</div>
+                            <div class="label">Total Capital</div>
+                        </div>
+                        <div class="metric">
+                            <div class="value">&lt;2 Yrs</div>
+                            <div class="label">Payback</div>
+                        </div>
+                        <div class="metric">
+                            <div class="value">$74M</div>
+                            <div class="label">Year 1 EBITDA</div>
+                        </div>
+                        <div class="metric">
+                            <div class="value">73%</div>
+                            <div class="label">Year 1 ROI</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="box">
+                    <h3>Business Model</h3>
+                    <ul>
+                        <li><strong>Focus:</strong> High-value diamonds only—stones >10.8 carats, fancy colors (pink, blue, yellow), avg. rough value >$250k</li>
+                        <li><strong>Supply Control:</strong> 80% of global high-value production via Gazelle (Lesotho—highest prices), Leopard (Botswana—largest stones), Ostrich (Canada—70yr life)</li>
+                        <li><strong>Vertical Integration:</strong> All cutting, polishing, grading, certification in Abu Dhabi hub</li>
+                        <li><strong>Direct B2C:</strong> Ultra-luxury brand selling directly to UHNWIs with full provenance & ESG</li>
+                    </ul>
+                </div>
+
+                <div class="box">
+                    <h3>Market Opportunity</h3>
+                    <ul>
+                        <li>High-value diamonds: 0.1% of volume but 10% of market value (~$1.5B annually)</li>
+                        <li>Target: 50-80% market share → $1-3B revenue, $1-2B EBITDA, $10B+ valuation</li>
+                        <li>900K+ UHNWIs ($30M+ net worth) growing 8-9% annually, jewellery core spending</li>
+                        <li>Segment insulated from synthetics, team achieved 10x markup at Burgundy Diamonds</li>
+                    </ul>
+                </div>
+
+                <div class="vision-box">
+                    <h3>Abu Dhabi Vision 2030 Alignment</h3>
+                    <p>Position Abu Dhabi as global ultra-luxury epicenter—the new Place Vendôme. World-leading diamond hub: processing, gemmological lab, luxury atelier, craftsmanship institute, exclusive bourse. Global Diamond Week rivalling Cannes. Downstream diversification, cultural prestige, female empowerment, education. Landmark ADX IPO potential.</p>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="box">
+                    <h3>Strategic Pillars</h3>
+                    <ul>
+                        <li><strong>Mine Consolidation:</strong> Acquire fragmented high-value producers in Southern Africa, secure 50+ year supply</li>
+                        <li><strong>Processing Hub:</strong> Build state-of-the-art facilities in Abu Dhabi, capture full value chain (6-10x markup potential)</li>
+                        <li><strong>Ultra-Luxury Brand:</strong> Launch "Haute Diamanterie" with irreproachable provenance for UHNWI clientele</li>
+                        <li><strong>Supply Management:</strong> Control pricing, availability, distribution—1,000-2,000 stones/year (5,000-6,000 from 2031)</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="section-title">Leadership Team</h2>
+                    <div class="leaders">
+                        <div class="leader">
+                            <h4>Peter Ravenscroft</h4>
+                            <p class="title">CEO</p>
+                            <p>45yrs diamond industry. Ex-CEO Burgundy (A$3M→A$200M in 3yrs). Ex-Rio Tinto, De Beers, BHP. World expert on diamond evaluation.</p>
+                        </div>
+                        <div class="leader">
+                            <h4>Drew Birrell</h4>
+                            <p class="title">COO</p>
+                            <p>30yrs full value chain. Qualified gemmologist. Ex-Tiffany & Co. Antwerp, London, Sydney experience. Luxury branding pioneer.</p>
+                        </div>
+                        <div class="leader">
+                            <h4>Michael Bernier</h4>
+                            <p class="title">CMO</p>
+                            <p>22yrs ultra-luxury. Ex-VP Tiffany Americas (120 stores). Directed Chanel, Cartier, Bulgari in ME. Ex-VP Melco Resorts HK.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="box">
+                    <h3>Execution Roadmap</h3>
+                    <ul>
+                        <li><strong>Phase 1 (Yr 1):</strong> Acquire Gazelle + Leopard → $74M EBITDA, control immediate supply</li>
+                        <li><strong>Phase 2 (Yr 2):</strong> Build Abu Dhabi hub, launch vertical integration → $150M+ EBITDA</li>
+                        <li><strong>Phase 3 (Yr 2-3):</strong> Launch ultra-luxury brand, direct UHNWI sales, establish Haute Diamanterie positioning</li>
+                        <li><strong>Phase 4 (Yr 3-5):</strong> Secure Ostrich (70yr life) + other assets → $1-2B EBITDA → $10B+ IPO on ADX</li>
+                    </ul>
+                </div>
+
+                <div class="box">
+                    <h3>Why Now?</h3>
+                    <ul>
+                        <li><strong>Valuation Window:</strong> Diamond industry undervalued—strategic time to acquire quality assets</li>
+                        <li><strong>Market Defensibility:</strong> High-value segment immune to synthetic disruption & price downturns</li>
+                        <li><strong>UHNWI Growth:</strong> Ultra-luxury resilient (+36% spending appetite) while mass luxury contracts</li>
+                        <li><strong>Regional Hub:</strong> Middle East emerging as luxury + diamond processing center with govt support</li>
+                        <li><strong>Urgent Action:</strong> Simultaneous approach to Gazelle + Leopard required to avoid competition</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
